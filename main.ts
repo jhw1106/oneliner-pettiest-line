@@ -11,6 +11,9 @@ function main(): void {
   if (chars.length < 1 || chars.length > 140) {
     throw new Error(`line must be 1-140 characters, got ${chars.length}`);
   }
+  if (LINE !== LINE.trim()) {
+    throw new Error("line must not start or end with whitespace");
+  }
   if (/[\r\n]/.test(LINE)) {
     throw new Error("line must be a single line");
   }
